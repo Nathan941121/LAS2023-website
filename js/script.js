@@ -132,9 +132,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!calendar) return;
 
   const calendarMonths = [
-    { year: 2026, month: 8 },
-    { year: 2026, month: 9, isCurrent: true },
-    { year: 2026, month: 10 }
+    { year: 2026, month: 9 },
+    { year: 2026, month: 10, isCurrent: true },
+    { year: 2026, month: 11 }
   ];
   const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
   const publicHolidays = {
@@ -267,6 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : '';
     const visibleNotices = calendarNotices.filter((notice) => notice.date.startsWith(currentMonthKey));
 
+    noticeList.parentElement.hidden = visibleNotices.length === 0;
     noticeList.innerHTML = visibleNotices.map((notice) => `
       <article class="calendar-notice-item">
         <span class="calendar-notice-bullet" aria-hidden="true">•</span>
