@@ -353,6 +353,14 @@ main,
   align-items: center;
 }
 
+.cinema-poster-slider.is-single {
+  display: block;
+}
+
+.cinema-poster-slider [hidden] {
+  display: none;
+}
+
 .cinema-slider-window {
   width: min(720px, 100%);
   margin: 0 auto;
@@ -2049,6 +2057,7 @@ main,
   }
 
   .calendar-event {
+    top: calc(50% + 8px);
     width: calc(100% - 8px);
     max-width: calc(100% - 8px);
     font-size: clamp(10px, 2.6vw, 12px);

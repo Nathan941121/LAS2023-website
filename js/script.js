@@ -132,9 +132,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!calendar) return;
 
   const calendarMonths = [
-    { year: 2026, month: 9 },
-    { year: 2026, month: 10, isCurrent: true },
-    { year: 2026, month: 11 }
+    { year: 2026, month: 10, hours: '11:00 - 20:00' },
+    { year: 2026, month: 11, hours: '10:30 - 19:30', isCurrent: true },
+    { year: 2027, month: 0, hours: '10:30 - 19:30' }
   ];
   const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
   const publicHolidays = {
@@ -158,7 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '2026-10-03': '개천절',
     '2026-10-05': '개천절 대체공휴일',
     '2026-10-09': '한글날',
-    '2026-12-25': '성탄절'
+    '2026-12-25': '성탄절',
+    '2027-01-01': '신정'
   };
   const calendarNotices = [
     {
@@ -232,6 +233,30 @@ document.addEventListener('DOMContentLoaded', () => {
       displayTime: '오전 11시 ~ 오후 8시',
       calendarTime: '11:00~20:00',
       showInCalendar: false
+    },
+    {
+      date: '2026-12-25',
+      dayText: '12월 25일',
+      title: '성탄절 정상영업',
+      displayTime: '10:30 - 20:00',
+      showInCalendar: false
+    },
+    {
+      date: '2026-12-26',
+      dayText: '12월 26일',
+      title: '겨울밤 클래식 음악회',
+      details: ['일반 고객 이용 10:30 - 17:00', '공연 시작 18:00'],
+      calendarTitle: '음악회',
+      calendarTime: '18:00',
+      showInCalendar: true
+    },
+    {
+      date: '2027-01-01',
+      dayText: '2027년 1월 1일',
+      title: '신정 정상영업',
+      displayTime: '10:30 - 20:00',
+      alsoShowIn: '2026-12',
+      showInCalendar: false
     }
   ];
   const specialOpenDays = {
@@ -242,7 +267,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '2026-09-25': '정상영업',
     '2026-09-26': '정상영업',
     '2026-09-27': '정상영업',
-    '2026-10-05': '정상영업'
+    '2026-10-05': '정상영업',
+    '2026-12-25': '정상영업',
+    '2027-01-01': '정상영업'
   };
 
   const formatDateKey = (date) => {
@@ -265,7 +292,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentMonthKey = currentMonth
       ? `${currentMonth.year}-${String(currentMonth.month + 1).padStart(2, '0')}`
       : '';
-    const visibleNotices = calendarNotices.filter((notice) => notice.date.startsWith(currentMonthKey));
+    const visibleNotices = calendarNotices.filter((notice) =>
+      notice.date.startsWith(currentMonthKey) || notice.alsoShowIn === currentMonthKey
+    );
 
     noticeList.parentElement.hidden = visibleNotices.length === 0;
     noticeList.innerHTML = visibleNotices.map((notice) => `
@@ -274,13 +303,15 @@ document.addEventListener('DOMContentLoaded', () => {
         <div>
           <p class="calendar-notice-date">${notice.dayText}</p>
           <p class="calendar-notice-title">${notice.title}</p>
-          <p class="calendar-notice-time">${notice.displayTime}</p>
+          ${(notice.details || [notice.displayTime]).map((line) => `
+            <p class="calendar-notice-time">${line}</p>
+          `).join('')}
         </div>
       </article>
     `).join('');
   }
 
-  const renderMonth = ({ year, month, isCurrent = false }) => {
+  const renderMonth = ({ year, month, hours, isCurrent = false }) => {
     const firstDay = new Date(year, month, 1);
     const lastDate = new Date(year, month + 1, 0).getDate();
     const cells = [];
@@ -318,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           ${dayNotices.map((notice) => `
             <div class="calendar-event">
-              <span>${notice.title}</span>
+              <span>${notice.calendarTitle || notice.title}</span>
               ${notice.calendarTime ? `<span>${notice.calendarTime}</span>` : ''}
             </div>
           `).join('')}
@@ -331,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="calendar-month-panel${isCurrent ? ' is-current-month' : ''}" aria-label="${year}년 ${month + 1}월 영업일정">
         <div class="calendar-heading">
           <h2>${year}년 ${month + 1}월</h2>
-          <p>화 - 일 11:00 - 20:00 / 매주 월요일 휴무</p>
+          <p>화 - 일 ${hours} / 매주 월요일 휴무</p>
         </div>
         <div class="business-calendar">
           ${cells.join('')}

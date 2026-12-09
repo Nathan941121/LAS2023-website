@@ -64,23 +64,21 @@
     <p>상영계획표</p>
   </section>
 
-  <section class="cinema-poster-slider" aria-label="LAS Cinema poster slider">
-    <button class="cinema-slider-button" type="button" data-cinema-direction="prev" aria-label="이전 포스터">&lt;</button>
+  <section class="cinema-poster-slider is-single" aria-label="LAS Cinema poster slider">
+    <button class="cinema-slider-button" type="button" data-cinema-direction="prev" aria-label="이전 포스터" hidden>&lt;</button>
     <div class="cinema-slider-window">
       <article class="cinema-main-poster is-active" data-cinema-slide="0">
         <p class="cinema-poster-label">This Month</p>
-        <a class="cinema-poster-link" href="../images/cinema/this-month.png?v=2026-11" target="_blank" rel="noopener noreferrer" aria-label="이번 달 상영 포스터 크게 보기">
-          <img src="../images/cinema/this-month.png?v=2026-11" alt="LAS2023 cinema November 2026 poster" loading="lazy">
+        <a class="cinema-poster-link" href="../images/cinema/this-month.png?v=2026-12" target="_blank" rel="noopener noreferrer" aria-label="이번 달 상영 포스터 크게 보기">
+          <img src="../images/cinema/this-month.png?v=2026-12" alt="LAS2023 cinema December 2026 poster" loading="lazy">
         </a>
       </article>
-      <article class="cinema-main-poster" data-cinema-slide="1">
+      <article class="cinema-main-poster" data-cinema-slide="1" hidden>
         <p class="cinema-poster-label">Next Month</p>
-        <a class="cinema-poster-link" href="../images/cinema/next-month.png?v=2026-12" target="_blank" rel="noopener noreferrer" aria-label="다음 달 상영 포스터 크게 보기">
-          <img src="../images/cinema/next-month.png?v=2026-12" alt="LAS2023 cinema December 2026 poster" loading="lazy">
-        </a>
+        <!-- Add the January poster link here when the image is ready. -->
       </article>
     </div>
-    <button class="cinema-slider-button" type="button" data-cinema-direction="next" aria-label="다음 포스터">&gt;</button>
+    <button class="cinema-slider-button" type="button" data-cinema-direction="next" aria-label="다음 포스터" hidden>&gt;</button>
   </section>
 
   <section class="cinema-guide">
@@ -121,8 +119,9 @@
       const slider = document.querySelector(".cinema-poster-slider");
       if (!slider) return;
 
-      const slides = Array.from(slider.querySelectorAll(".cinema-main-poster"));
+      const slides = Array.from(slider.querySelectorAll(".cinema-main-poster:not([hidden])"));
       const buttons = slider.querySelectorAll("[data-cinema-direction]");
+      if (slides.length < 2) return;
       let currentIndex = 0;
 
       const showSlide = (index) => {
