@@ -235,6 +235,32 @@ document.addEventListener('DOMContentLoaded', () => {
       showInCalendar: false
     },
     {
+      date: '2026-12-17',
+      dayText: '12월 17일(목)',
+      title: '부분 대관 안내',
+      details: [
+        '14:00~17:00',
+        '해당 시간에는 2층만 이용 가능합니다.',
+        '17:00 이후 정상 이용 가능합니다.'
+      ],
+      calendarTitle: '대관',
+      calendarTimeParts: ['14:00', '~17:00'],
+      showInCalendar: true
+    },
+    {
+      date: '2026-12-23',
+      dayText: '12월 23일(수)',
+      title: '전체 대관 안내',
+      details: [
+        '09:00~12:00',
+        '일반 고객은 12:00부터 이용 가능합니다.',
+        '이용시간 12:00~19:30'
+      ],
+      calendarTitle: '대관',
+      calendarTimeParts: ['09:00', '~12:00'],
+      showInCalendar: true
+    },
+    {
       date: '2026-12-25',
       dayText: '12월 25일',
       title: '성탄절 정상영업',
@@ -350,6 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${dayNotices.map((notice) => `
             <div class="calendar-event">
               <span>${notice.calendarTitle || notice.title}</span>
+              ${notice.calendarTimeParts ? `<span class="calendar-event-time">${notice.calendarTimeParts[0]}<wbr>${notice.calendarTimeParts[1]}</span>` : ''}
               ${notice.calendarTime ? `<span>${notice.calendarTime}</span>` : ''}
             </div>
           `).join('')}
