@@ -1328,6 +1328,11 @@ main,
   transform: translate(-50%, -50%);
 }
 
+.calendar-event-time {
+  color: #222222;
+  font-weight: 400;
+}
+
 .calendar-status {
   position: absolute;
   left: 50%;
@@ -2350,5 +2355,18 @@ main,
   .nav a {
     padding: 17px 0;
     font-size: 20px;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 820px) {
+  .system-page + .site-footer {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: 24px;
+  }
+
+  .system-page + .site-footer .footer-contact,
+  .system-page + .site-footer .footer-hours {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
