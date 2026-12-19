@@ -396,6 +396,13 @@ main,
   font-weight: 500;
 }
 
+.cinema-poster-empty {
+  padding: 80px 0;
+  color: #666666;
+  font-size: 17px;
+  text-align: center;
+}
+
 .cinema-slider-button {
   -webkit-appearance: none;
   appearance: none;
@@ -2115,10 +2122,6 @@ main,
     border-radius: 6px;
   }
 
-  .system-visual img {
-    height: 300px;
-  }
-
   .system-category {
     padding: 30px 0;
   }
@@ -2162,9 +2165,13 @@ main,
     height: 320px;
   }
 
-  .cinema-preview-image img,
-  .system-visual img {
+  .cinema-preview-image img {
     height: clamp(260px, 70vw, 320px);
+  }
+
+  .system-visual img {
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .event-card img {

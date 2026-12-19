@@ -67,16 +67,19 @@
   <section class="cinema-poster-slider is-single" aria-label="LAS Cinema poster slider">
     <button class="cinema-slider-button" type="button" data-cinema-direction="prev" aria-label="이전 포스터" hidden>&lt;</button>
     <div class="cinema-slider-window">
-      <article class="cinema-main-poster is-active" data-cinema-slide="0">
+      <article class="cinema-main-poster is-active" data-cinema-slide="0" data-cinema-month="2026-12">
         <p class="cinema-poster-label">This Month</p>
         <a class="cinema-poster-link" href="../images/cinema/this-month.png?v=2026-12" target="_blank" rel="noopener noreferrer" aria-label="이번 달 상영 포스터 크게 보기">
           <img src="../images/cinema/this-month.png?v=2026-12" alt="LAS2023 cinema December 2026 poster" loading="lazy">
         </a>
       </article>
-      <article class="cinema-main-poster" data-cinema-slide="1" hidden>
+      <article class="cinema-main-poster" data-cinema-slide="1" data-cinema-month="2027-01" hidden>
         <p class="cinema-poster-label">Next Month</p>
-        <!-- Add the January poster link here when the image is ready. -->
+        <a class="cinema-poster-link" href="../images/cinema/netx-month.jpg" target="_blank" rel="noopener noreferrer" aria-label="다음 달 상영 포스터 크게 보기">
+          <img src="../images/cinema/netx-month.jpg" alt="LAS2023 cinema January 2027 poster" loading="lazy">
+        </a>
       </article>
+      <p class="cinema-poster-empty" hidden>상영계획을 준비 중입니다.</p>
     </div>
     <button class="cinema-slider-button" type="button" data-cinema-direction="next" aria-label="다음 포스터" hidden>&gt;</button>
   </section>
@@ -119,17 +122,45 @@
       const slider = document.querySelector(".cinema-poster-slider");
       if (!slider) return;
 
-      const slides = Array.from(slider.querySelectorAll(".cinema-main-poster:not([hidden])"));
+      const slides = Array.from(slider.querySelectorAll(".cinema-main-poster"));
       const buttons = slider.querySelectorAll("[data-cinema-direction]");
-      if (slides.length < 2) return;
+      const emptyMessage = slider.querySelector(".cinema-poster-empty");
+      const dateParts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit"
+      }).formatToParts(new Date());
+      const year = Number(dateParts.find((part) => part.type === "year").value);
+      const month = Number(dateParts.find((part) => part.type === "month").value);
+      const currentMonth = `${year}-${String(month).padStart(2, "0")}`;
+      const nextDate = new Date(year, month, 1);
+      const nextMonth = `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, "0")}`;
+      const visibleSlides = slides.filter((slide) => {
+        const isCurrent = slide.dataset.cinemaMonth === currentMonth;
+        const isNext = slide.dataset.cinemaMonth === nextMonth;
+        slide.hidden = !isCurrent && !isNext;
+        if (!slide.hidden) {
+          slide.querySelector(".cinema-poster-label").textContent = isCurrent ? "This Month" : "Next Month";
+          slide.querySelector(".cinema-poster-link").setAttribute("aria-label", isCurrent ? "이번 달 상영 포스터 크게 보기" : "다음 달 상영 포스터 크게 보기");
+        }
+        return !slide.hidden;
+      });
+
+      slider.classList.toggle("is-single", visibleSlides.length < 2);
+      buttons.forEach((button) => { button.hidden = visibleSlides.length < 2; });
+      emptyMessage.hidden = visibleSlides.length > 0;
+      slides.forEach((slide) => slide.classList.remove("is-active"));
+      if (!visibleSlides.length) return;
       let currentIndex = 0;
 
       const showSlide = (index) => {
-        currentIndex = (index + slides.length) % slides.length;
-        slides.forEach((slide, slideIndex) => {
+        currentIndex = (index + visibleSlides.length) % visibleSlides.length;
+        visibleSlides.forEach((slide, slideIndex) => {
           slide.classList.toggle("is-active", slideIndex === currentIndex);
         });
       };
+
+      showSlide(0);
 
       buttons.forEach((button) => {
         button.addEventListener("click", () => {

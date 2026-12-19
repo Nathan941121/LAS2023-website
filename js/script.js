@@ -248,19 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
       showInCalendar: true
     },
     {
-      date: '2026-12-23',
-      dayText: '12월 23일(수)',
-      title: '전체 대관 안내',
-      details: [
-        '09:00~12:00',
-        '일반 고객은 12:00부터 이용 가능합니다.',
-        '이용시간 12:00~19:30'
-      ],
-      calendarTitle: '대관',
-      calendarTimeParts: ['09:00', '~12:00'],
-      showInCalendar: true
-    },
-    {
       date: '2026-12-25',
       dayText: '12월 25일',
       title: '성탄절 정상영업',
@@ -294,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '2026-09-26': '정상영업',
     '2026-09-27': '정상영업',
     '2026-10-05': '정상영업',
+    '2026-12-23': '정상영업',
     '2026-12-25': '정상영업',
     '2027-01-01': '정상영업'
   };
