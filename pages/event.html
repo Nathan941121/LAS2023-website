@@ -61,6 +61,7 @@
 <main class="page-main event-page">
   <section class="page-hero">
     <h1>Event</h1>
+    <a id="concertBooking" class="text-link" hidden style="display:none" href="https://ticket.las2023.com/">공연 예매 및 좌석 선택</a>
   </section>
 
   <section class="event-slider" aria-label="LAS2023 행사">
@@ -125,6 +126,18 @@
 </footer>
   <script src="../js/script.js"></script>
   <script>
+    // Show the link only after the ticket server confirms live sales.
+    const bookingLink = document.getElementById('concertBooking');
+    fetch(new URL('/availability', bookingLink.href), { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (data?.available === true) {
+          bookingLink.hidden = false;
+          bookingLink.style.removeProperty('display');
+        }
+      })
+      .catch(() => { /* The event archive stays usable while booking is offline. */ });
+
     const eventSlides = document.querySelectorAll('.event-card');
     const eventWindow = document.querySelector('.event-slider-window');
     const eventPrev = document.querySelector('.event-slider-prev');

@@ -1,0 +1,17 @@
+name = "las2023-tickets"
+main = "worker.mjs"
+compatibility_date = "2026-03-01"
+workers_dev = false
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+[[d1_databases]]
+binding = "DB"
+database_name = "las2023-tickets"
+database_id = "REPLACE_WITH_D1_ID"
+[triggers]
+crons = ["* * * * *"]
+[vars]
+MODE = "closed"
+ORIGIN = "https://ticket.las2023.com"

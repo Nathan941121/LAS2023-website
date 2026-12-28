@@ -1,0 +1,1 @@
+{"name":"las2023-tickets","private":true,"type":"module","scripts":{"test":"node --test test.mjs","start":"node local.mjs"},"engines":{"node":">=24"}}
