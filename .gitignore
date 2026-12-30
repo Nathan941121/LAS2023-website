@@ -1,3 +1,20 @@
-
+# macOS
 .DS_Store
-**/.DS_Store
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editor swap files and backups
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# Logs and local environment settings
+*.log
+.env
+.env.local
