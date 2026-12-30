@@ -17,7 +17,6 @@
 
 | `data-cinema-month` | 화면 표시 (`img src`) | 확대 보기 (`a href`) |
 | --- | --- | --- |
-| `2026-12` | `images/cinema/2026-12.webp` | `images/cinema/2026-12.png` |
 | `2027-01` | `images/cinema/2027-01.webp` | `images/cinema/this-month.jpg` |
 
 1. 새 달의 원본과 WebP를 `images/cinema/`에 저장합니다. 예를 들어 2027년 2월에는 `2027-02.png`와 `2027-02.webp`를 사용합니다.
@@ -37,7 +36,7 @@
 | Menu 및 확대 보기 | `images/menu/menu-board.webp` | `pages/menu.html`과 `pages/menu-view.html`이 같은 파일 사용 |
 | System | `images/system/collection.webp` | `pages/system.html`의 오디오 시스템 사진 |
 
-새 행사는 `pages/event.html`의 `.event-slider-window` 맨 앞에 `article.event-card`를 추가합니다. 제목, 행사 정보, 이미지 경로와 대체 텍스트를 갱신하고 첫 카드에만 `is-active`를 둡니다.
+새 행사는 `pages/event.html`의 `.event-gallery` 맨 앞에 `article.event-card`를 복사해 추가합니다. 제목과 날짜(`time` 본문 및 `datetime`), 이미지 경로(`src`), 확대 링크(`href`), `alt`와 `aria-label`을 함께 갱신합니다.
 
 ### WebP 생성과 검수
 

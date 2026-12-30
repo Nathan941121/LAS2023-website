@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="https://las2023.com/images/og-main.jpg">
   <link rel="icon" type="image/png" href="../images/logo/logo.png">
   <link rel="apple-touch-icon" href="../images/logo/logo.png">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261230">
 </head>
 <body>
 <header class="site-header">
@@ -58,25 +58,14 @@
     </button>
   </div>
 </header>
-<main class="page-main cinema-page">
-  <section class="page-hero cinema-hero">
-    <h1>LAS Cinema</h1>
-    <p>상영계획표</p>
-  </section>
-
+<main class="page-main cinema-page" aria-label="LAS Cinema">
   <section class="cinema-poster-slider is-single" aria-label="LAS Cinema poster slider">
     <button class="cinema-slider-button" type="button" data-cinema-direction="prev" aria-label="이전 포스터" hidden>&lt;</button>
     <div class="cinema-slider-window">
-      <article class="cinema-main-poster is-active" data-cinema-slide="0" data-cinema-month="2026-12">
-        <p class="cinema-poster-label">This Month</p>
-        <a class="cinema-poster-link" href="../images/cinema/2026-12.png" target="_blank" rel="noopener noreferrer" aria-label="이번 달 상영 포스터 크게 보기">
-          <img src="../images/cinema/2026-12.webp" alt="LAS2023 cinema December 2026 poster" loading="lazy">
-        </a>
-      </article>
-      <article class="cinema-main-poster" data-cinema-slide="1" data-cinema-month="2027-01" hidden>
+      <article class="cinema-main-poster is-active" data-cinema-slide="0" data-cinema-month="2027-01">
         <p class="cinema-poster-label">Next Month</p>
         <a class="cinema-poster-link" href="../images/cinema/this-month.jpg" target="_blank" rel="noopener noreferrer" aria-label="다음 달 상영 포스터 크게 보기">
-          <img src="../images/cinema/2027-01.webp" alt="LAS2023 cinema January 2027 poster" loading="lazy">
+          <img src="../images/cinema/2027-01.webp" alt="LAS Cinema 2027년 1월 상영계획표" loading="lazy">
         </a>
       </article>
       <p class="cinema-poster-empty" hidden>상영계획을 준비 중입니다.</p>

@@ -264,6 +264,15 @@ document.addEventListener('DOMContentLoaded', () => {
       showInCalendar: true
     },
     {
+      date: '2026-12-31',
+      dayText: '12월 31일(목)',
+      title: '연말 기획 공연 〈365번째 노을이 지는 곳〉',
+      displayTime: '16:00~19:00',
+      calendarTitle: '공연',
+      calendarTimeParts: ['16:00', '~19:00'],
+      showInCalendar: true
+    },
+    {
       date: '2027-01-01',
       dayText: '2027년 1월 1일',
       title: '신정 정상영업',

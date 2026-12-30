@@ -31,7 +31,7 @@
   <meta name="twitter:image" content="https://las2023.com/images/og-main.jpg">
   <link rel="icon" type="image/png" href="../images/logo/logo.png">
   <link rel="apple-touch-icon" href="../images/logo/logo.png">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261230">
 </head>
 <body>
 <header class="site-header">
@@ -58,63 +58,50 @@
     </button>
   </div>
 </header>
-<main class="page-main event-page">
-  <section class="page-hero">
-    <h1>Event</h1>
-  </section>
-
-  <section class="event-slider" aria-label="LAS2023 행사">
-    <button class="event-slider-button event-slider-prev" type="button" aria-label="이전 행사 보기">&lt;</button>
-    <div class="event-slider-window">
-      <article class="event-card is-active">
-        <div>
-          <p>3주년 기념 신년음악회</p>
-          <h2>새해, 세해</h2>
-          <span>2027.01.30</span>
-        </div>
+<main class="page-main event-page" aria-label="Event">
+  <section class="event-gallery" aria-label="행사 포스터">
+    <article class="event-card">
+      <a href="../images/event/event-06.webp" target="_blank" rel="noopener noreferrer" aria-label="새해, 세해 포스터 크게 보기 (새 탭)">
         <img src="../images/event/event-06.webp" alt="새해, 세해 공연 포스터" loading="lazy">
-      </article>
-      <article class="event-card">
-        <div>
-          <p>2026 연말 기획 공연</p>
-          <h2>365번째 노을이 지는 곳</h2>
-        </div>
+      </a>
+      <h2>새해, 세해</h2>
+      <time datetime="2027-01-30">2027.01.30</time>
+    </article>
+    <article class="event-card">
+      <a href="../images/event/event-05.webp" target="_blank" rel="noopener noreferrer" aria-label="365번째 노을이 지는 곳 포스터 크게 보기 (새 탭)">
         <img src="../images/event/event-05.webp" alt="365번째 노을이 지는 곳 공연 포스터" loading="lazy">
-      </article>
-      <article class="event-card">
-        <div>
-          <p>행사 기록</p>
-          <h2>LAS2023 Event</h2>
-          <span>2026</span>
-        </div>
-        <img src="../images/event/event-04.png" alt="LAS2023 event image 1" loading="lazy">
-      </article>
-      <article class="event-card">
-        <div>
-          <p>행사 기록</p>
-          <h2>LAS2023 Event</h2>
-          <span>2026</span>
-        </div>
-        <img src="../images/event/event-03.png" alt="LAS2023 event image 2" loading="lazy">
-      </article>
-      <article class="event-card">
-        <div>
-          <p>지난 연주회</p>
-          <h2>기억과 위로</h2>
-          <span>2026.06.06</span>
-        </div>
-        <img src="../images/event/event-02.jpg" alt="LAS2023 2026 지난 연주회 포스터" loading="lazy">
-      </article>
-      <article class="event-card">
-        <div>
-          <p>지난 연주회</p>
-          <h2>A Winter's Gift</h2>
-          <span>2025.12.27</span>
-        </div>
-        <img src="../images/event/event-01.jpg" alt="LAS2023 2025 지난 연주회 포스터" loading="lazy">
-      </article>
-    </div>
-    <button class="event-slider-button event-slider-next" type="button" aria-label="다음 행사 보기">&gt;</button>
+      </a>
+      <h2>365번째 노을이 지는 곳</h2>
+      <time datetime="2026-12-31">2026.12.31</time>
+    </article>
+    <article class="event-card">
+      <a href="../images/event/event-04.png" target="_blank" rel="noopener noreferrer" aria-label="Winter Chamber Concert 포스터 크게 보기 (새 탭)">
+        <img src="../images/event/event-04.png" alt="Winter Chamber Concert 공연 포스터" loading="lazy">
+      </a>
+      <h2>Winter Chamber Concert</h2>
+      <time datetime="2026-12-26">2026.12.26</time>
+    </article>
+    <article class="event-card">
+      <a href="../images/event/event-03.png" target="_blank" rel="noopener noreferrer" aria-label="가을 미니 콘서트 포스터 크게 보기 (새 탭)">
+        <img src="../images/event/event-03.png" alt="가을 미니 콘서트 공연 포스터" loading="lazy">
+      </a>
+      <h2>가을 미니 콘서트</h2>
+      <time datetime="2026-10-31">2026.10.31</time>
+    </article>
+    <article class="event-card">
+      <a href="../images/event/event-02.jpg" target="_blank" rel="noopener noreferrer" aria-label="기억과 위로 포스터 크게 보기 (새 탭)">
+        <img src="../images/event/event-02.jpg" alt="기억과 위로 공연 포스터" loading="lazy">
+      </a>
+      <h2>기억과 위로</h2>
+      <time datetime="2026-06-06">2026.06.06</time>
+    </article>
+    <article class="event-card">
+      <a href="../images/event/event-01.jpg" target="_blank" rel="noopener noreferrer" aria-label="A Winter's Gift 포스터 크게 보기 (새 탭)">
+        <img src="../images/event/event-01.jpg" alt="A Winter's Gift 공연 포스터" loading="lazy">
+      </a>
+      <h2>A Winter's Gift</h2>
+      <time datetime="2025-12-27">2025.12.27</time>
+    </article>
   </section>
 </main>
 <footer class="site-footer">
@@ -139,48 +126,5 @@
   </div>
 </footer>
   <script src="../js/script.js"></script>
-  <script>
-    const eventSlides = document.querySelectorAll('.event-card');
-    const eventWindow = document.querySelector('.event-slider-window');
-    const eventPrev = document.querySelector('.event-slider-prev');
-    const eventNext = document.querySelector('.event-slider-next');
-    let eventIndex = 0;
-    let eventTouchStart = 0;
-
-    function showEventSlide(index) {
-      eventSlides.forEach((slide, slideIndex) => {
-        slide.classList.toggle('is-active', slideIndex === index);
-      });
-    }
-
-    if (eventSlides.length && eventWindow && eventPrev && eventNext) {
-      eventPrev.addEventListener('click', () => {
-        eventIndex = (eventIndex - 1 + eventSlides.length) % eventSlides.length;
-        showEventSlide(eventIndex);
-      });
-
-      eventNext.addEventListener('click', () => {
-        eventIndex = (eventIndex + 1) % eventSlides.length;
-        showEventSlide(eventIndex);
-      });
-
-      eventWindow.addEventListener('touchstart', (event) => {
-        eventTouchStart = event.touches[0].clientX;
-      }, { passive: true });
-
-      eventWindow.addEventListener('touchend', (event) => {
-        const touchEnd = event.changedTouches[0].clientX;
-        const diff = eventTouchStart - touchEnd;
-
-        if (Math.abs(diff) < 40) return;
-
-        eventIndex = diff > 0
-          ? (eventIndex + 1) % eventSlides.length
-          : (eventIndex - 1 + eventSlides.length) % eventSlides.length;
-
-        showEventSlide(eventIndex);
-      }, { passive: true });
-    }
-  </script>
 </body>
 </html>
