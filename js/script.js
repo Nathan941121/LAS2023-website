@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const calendarMonths = [
     { year: 2026, month: 10, hours: '11:00 - 20:00' },
-    { year: 2026, month: 11, hours: '10:30 - 19:30', isCurrent: true },
+    { year: 2026, month: 11, hours: '10:30 - 19:30' },
     { year: 2027, month: 0, hours: '10:30 - 19:30' }
   ];
   const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
@@ -279,6 +279,16 @@ document.addEventListener('DOMContentLoaded', () => {
       displayTime: '10:30 - 20:00',
       alsoShowIn: '2026-12',
       showInCalendar: false
+    },
+    {
+      date: '2027-01-30',
+      dayText: '2027년 1월 30일(토)',
+      title: '3주년 기념 신년음악회',
+      details: ['〈새해, 세해〉', '공연 시작 18:00'],
+      calendarTitle: '신년 음악회',
+      calendarTime: '18:00',
+      alsoShowIn: '2026-12',
+      showInCalendar: true
     }
   ];
   const specialOpenDays = {
@@ -309,11 +319,8 @@ document.addEventListener('DOMContentLoaded', () => {
     return acc;
   }, {});
 
-  if (noticeList) {
-    const currentMonth = calendarMonths.find((calendarMonth) => calendarMonth.isCurrent);
-    const currentMonthKey = currentMonth
-      ? `${currentMonth.year}-${String(currentMonth.month + 1).padStart(2, '0')}`
-      : '';
+  const renderNotices = (currentMonthKey) => {
+    if (!noticeList) return;
     const visibleNotices = calendarNotices.filter((notice) =>
       notice.date.startsWith(currentMonthKey) || notice.alsoShowIn === currentMonthKey
     );
@@ -331,9 +338,9 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </article>
     `).join('');
-  }
+  };
 
-  const renderMonth = ({ year, month, hours, isCurrent = false }) => {
+  const renderMonth = ({ year, month, hours }, isCurrent) => {
     const firstDay = new Date(year, month, 1);
     const lastDate = new Date(year, month + 1, 0).getDate();
     const cells = [];
@@ -385,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="calendar-month-panel${isCurrent ? ' is-current-month' : ''}" aria-label="${year}년 ${month + 1}월 영업일정">
         <div class="calendar-heading">
           <h2>${year}년 ${month + 1}월</h2>
-          <p>화 - 일 ${hours} / 매주 월요일 휴무</p>
+          <p>${hours ? `화 - 일 ${hours} / ` : ''}매주 월요일 휴무</p>
         </div>
         <div class="business-calendar">
           ${cells.join('')}
@@ -394,24 +401,45 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   };
 
-  calendar.innerHTML = calendarMonths.map(renderMonth).join('');
+  // 한국 표준시(UTC+9) 기준으로 방문자의 시간대와 관계없이 같은 달을 표시합니다.
+  const kstOffset = 9 * 60 * 60 * 1000;
+  let displayedMonth;
+  let midnightTimer;
 
-  const currentPanel = calendar.querySelector('.calendar-month-panel.is-current-month');
-  if (currentPanel) {
-    const showCurrentMonth = () => {
-      calendar.scrollTo({
-        left: currentPanel.offsetLeft - calendar.offsetLeft,
-        top: 0,
-        behavior: 'auto'
-      });
-    };
+  const showCurrentMonth = () => {
+    const panel = calendar.querySelector('.is-current-month');
+    if (panel) calendar.scrollLeft = panel.offsetLeft - calendar.offsetLeft;
+  };
 
-    requestAnimationFrame(() => {
+  const syncMonth = () => {
+    const now = new Date(Date.now() + kstOffset);
+    const year = now.getUTCFullYear();
+    const month = now.getUTCMonth();
+    const monthKey = now.toISOString().slice(0, 7);
+
+    if (monthKey !== displayedMonth) {
+      displayedMonth = monthKey;
+      const months = [...calendarMonths];
+      const isCurrent = (item) => item.year === year && item.month === month;
+      // 등록된 영업시간이 없는 달에도 해당 월의 달력과 공지는 표시합니다.
+      if (!months.some(isCurrent)) {
+        months.push({ year, month });
+        months.sort((a, b) => a.year - b.year || a.month - b.month);
+      }
+      renderNotices(monthKey);
+      calendar.innerHTML = months.map((item) => renderMonth(item, isCurrent(item))).join('');
       showCurrentMonth();
       requestAnimationFrame(showCurrentMonth);
-    });
+    }
 
-    window.addEventListener('load', showCurrentMonth, { once: true });
-    window.addEventListener('pageshow', showCurrentMonth, { once: true });
-  }
+    clearTimeout(midnightTimer);
+    const midnight = Date.UTC(year, month, now.getUTCDate() + 1);
+    midnightTimer = setTimeout(syncMonth, midnight - now.getTime());
+  };
+
+  syncMonth();
+  window.addEventListener('pageshow', syncMonth);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncMonth();
+  });
 });
